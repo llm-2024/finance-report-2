@@ -1,0 +1,20 @@
+{
+  "name": "finance-report-search",
+  "version": "1.0.0",
+  "description": "公司财报数据查询工具，支持网络搜索和来源标注",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "cheerio": "^1.0.0-rc.12",
+    "cors": "^2.8.5"
+  },
+  "keywords": ["finance", "report", "search", "company"],
+  "author": "",
+  "license": "MIT"
+}

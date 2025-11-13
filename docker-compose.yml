@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  finance-report-app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) }).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.finance-report-app.rule=Host(`your-domain.com`)"
+      - "traefik.http.routers.finance-report-app.entrypoints=websecure"
+      - "traefik.http.routers.finance-report-app.tls.certresolver=letsencrypt"
+      - "traefik.http.services.finance-report-app.loadbalancer.server.port=3000"
+
+networks:
+  default:
+    external: true
+    name: dokploy-network

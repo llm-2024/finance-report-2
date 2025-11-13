@@ -1,0 +1,25 @@
+{
+  "name": "finance-report-search",
+  "description": "公司财报数据查询工具",
+  "type": "node",
+  "buildType": "docker",
+  "ports": [3000],
+  "env": {
+    "NODE_ENV": "production",
+    "PORT": "3000"
+  },
+  "healthCheck": {
+    "path": "/api/health",
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3
+  },
+  "resources": {
+    "memory": "512Mi",
+    "cpu": "0.5"
+  },
+  "scaling": {
+    "minReplicas": 1,
+    "maxReplicas": 3
+  }
+}
